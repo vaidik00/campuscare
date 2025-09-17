@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Grievance System 2</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Roboto:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #e0e0e0;
+            background-color: #121212;
+            transition: all 0.3s ease-in-out;
+        }
+
+        h2,
+        .navbar-brand {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 500;
+            color: #000000;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #fcfcfc;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background: transparent !important; /* Makes the navbar transparent */
+            box-shadow: none; /* Removes the shadow */
+            transition: all 0.3s ease-in-out;
+            position: absolute; /* Ensures it stays on top of the page */
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-size: 22px;
+            margin-left: -30px;
+        }
+
+        .nav-link {
+            color: #000000;
+            font-weight: 500;
+            padding: 10px 20px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            border-radius: 8px;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #000000;
+        }
+
+        /* Hero Section */
+        #hero {
+            background-image: url('entrance-modern-office-building.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.6);
+            padding-top: 50px;
+        }
+
+        #hero .logo {
+            max-width: 320px;
+            transition: transform 0.5s ease, filter 0.5s ease;
+            margin-top: -350px;
+        }
+
+        #hero .logo:hover {
+            transform: scale(1.1);
+            filter: brightness(1.2);
+        }
+
+        #hero h1 {
+            font-size: 35px;
+            font-family: 'Roboto', sans-serif;
+            margin-top: -110px;
+            margin-left: 25px;
+            color: #000000;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+            animation: fadeIn 1s ease-in-out forwards 0.5s;
+
+        }
+
+        /* About Section */
+        /* About Section */
+        #about {
+            padding: 60px 20px;
+            background-color: #030303;
+            text-align: center;
+        }
+
+        /* About Container */
+        .about-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        /* Card Styling */
+        .about-card {
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.9), rgba(50, 50, 50, 0.95));
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+            max-width: 500px;
+            transition: all 0.3s ease-in-out;
+            text-align: left;
+        }
+
+        .about-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Title */
+        .about-card h3 {
+            color: #49b3cb;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* Paragraph Text */
+        .about-card p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #fcfcfc;
+        }
+
+        /* Features List */
+        .features-list {
+            padding: 0;
+            list-style: none;
+        }
+
+        .features-list li {
+            font-size: 16px;
+            color: #f8f8f8;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .features-list li::before {
+            content: "✔";
+            color: #49b3cb;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+
+        /* General Styles for .graph-steps */
+
+
+        .graph-steps {
+    background: linear-gradient(135deg, rgba(30, 30, 30, 0.8), rgba(41, 41, 41, 0.9));
+    padding: 40px 20px;  /* Reduced padding from 60px */
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    max-width: 80%;
+    margin: 40px auto;
+}
+
+
+        .graph-steps::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+           
+            background: linear-gradient(45deg, rgba(138, 190, 228, 0.1), rgba(0, 0, 0, 0.2));
+            z-index: -1;
+        }
+
+     
+
+        /* Title Styling */
+        .graph-steps h2 {
+            color: #49b3cb;
+            font-size: 28px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .graph-steps h2::after {
+            content: "";
+            width: 80px;
+            height: 3px;
+            background-color: #8abee4;
+            display: block;
+            margin: 10px auto 0;
+            border-radius: 5px;
+        }
+
+        /* Steps List */
+        .stepli {
+            list-style: none;
+            padding: 0;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .stepli li {
+            background: rgba(23, 21, 21, 0.8);
+            padding: 15px 20px;
+            margin: 12px 0;
+            border-radius: 10px;
+            color: #f8f8f8;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-in-out forwards;
+        }
+
+        .stepli li:nth-child(odd) {
+            background: rgba(23, 21, 21, 0.8);
+        }
+
+        .stepli li:hover {
+            transform: translateX(10px);
+            background: rgba(3, 3, 3, 0.9);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Step Numbering */
+        .stepli li .disc {
+            font-weight: bold;
+            color: #49b3cb;
+            font-size: 20px;
+            margin-right: 12px;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Buttons */
+        .reggravienbtn,
+        .trackgravienbtn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #49b3cb, #6a9ecf);
+            color: #000;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            margin-top: 15px;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .reggravienbtn:hover,
+        .trackgravienbtn:hover {
+            background: linear-gradient(135deg, #6a9ecf, #4c82b8);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Contact Us Section Styling */
+        #contact {
+            background-color: #1c1c1c;
+            color: #f8f8f8;
+            /* Updated text color to light for better contrast */
+        }
+
+        #contact h2 {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 600;
+            color: #ffffff;
+            /* Ensuring header is visible */
+            margin-bottom: 30px;
+        }
+
+        /* Contact Section Styling */
+       
+
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: -1;
+        }
+
+      
+        .section-title {
+            text-align: center;
+            color: #fff;
+            font-size: 2.2rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background-color: rgba(30, 30, 30, 0.8);
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            margin-bottom: 30px;
+        }
+
+        .card-header {
+            background-color: #222;
+            color: #fff;
+            font-size: 1.6rem;
+            text-align: center;
+            padding: 18px;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .form-control {
+            background-color:#555353;
+            color: #fff;
+            border: 1px solid #444;
+            border-radius: 8px;
+            padding: 10px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .form-control:focus {
+            background-color: #555;
+            border-color: #777;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .btn-primary {
+            background-color:#49b3cb;
+            border-color: #49b3cb;
+            border-radius: 8px;
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #4999cb;
+            border-color: #4999cb;
+            cursor: pointer;
+        }
+
+        .btn-outline-light {
+            border: 2px solid #fff;
+            color: #fff;
+            border-radius: 8px;
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-light:hover {
+            background-color: #fff;
+            color: #121212;
+        }
+
+        .contact-info i {
+            font-size: 1.5rem;
+            margin-right: 10px;
+            color: #fff;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-info i:hover {
+            transform: scale(1.2);
+        }
+
+        .social-icons {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .social-icons a {
+            color: #fff;
+            font-size: 2.2rem;
+            margin: 0 12px;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-5px);
+            color: #4CAF50;
+        }
+
+        .contact-map {
+            margin-top: 30px;
+            height: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Hover Effects for Button and Input */
+        .btn:hover,
+        .form-control:hover {
+            transform: translateY(-5px);
+            transition: transform 0.2s ease;
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000000;
+            color: #d3d3d3;
+            padding: 10px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+        <a class="navbar-brand" href="#">CampusCare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#steps">How It Works</a></li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div id="hero" class="d-flex align-items-center justify-content-center text-center">
+        <div>
+            <img src="cc_bg.png" alt="CampusCare Logo" class="logo mb-3">
+            <h1>Caring for every voice on campus!</h1>
+        </div>
+    </div>
+    <!-- About Section -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <h2>About the Grievance System</h2>
+            <div class="about-container">
+                <!-- About Card -->
+                <div class="about-card">
+                    <h3>What is the Grievance System?</h3>
+                    <p>In any organization, addressing concerns and resolving issues efficiently is crucial for
+                        maintaining
+                        a fair and transparent environment. Our Grievance System provides a structured and secure
+                        platform
+                        where individuals can raise complaints, track their status, and ensure timely resolutions.</p>
+                </div>
+
+                <!-- Features Card -->
+                <div class="about-card">
+                    <h3>Key Features</h3>
+                    <ul class="features-list">
+                        <li>User-Friendly Interface – Easily submit grievances with a simple and intuitive platform.
+                        </li>
+                        <li>Confidential & Secure – Ensuring privacy and protection of sensitive information.</li>
+                        <li>Real-Time Tracking – Monitor the progress of your complaint at every stage.</li>
+                        <li>Automated Notifications – Receive timely updates on status changes.</li>
+                        <li>Efficient Resolution Process – A systematic approach to addressing concerns with
+                            accountability.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="steps" class="graph-steps cmt30 container text-center">
+
+        <h2>Steps to register grievance online</h2>
+        <img src="https://grievances.somaiya.edu/assets/backend/joli/img/title_bar.png" class="img-fluid mb-4">
+        <ul class="stepli list-unstyled">
+            <li><span class="disc">1</span>Students who are registered on the portal may lodge a grievance by logging in
+                through their username / phone number.</li>
+            <li><span class="disc">2</span>If not already registered, please register yourself on our portal by clicking
+                on the tab ‘Register’.</li>
+            <li><span class="disc">3</span>After logging in, complete the grievance registration form.</li>
+            <li><span class="disc">4</span>You will be allotted a grievance registration number upon submission.</li>
+            <li><span class="disc">5</span>You may track the progress of your grievance by clicking on ‘view grievance
+                status’.</li>
+            <li><span class="disc">6</span>An acknowledgment and resolution details will be sent to your registered
+                email.</li>
+            <li class="last"><span class="disc">7</span>The turnaround time for acknowledgment is 3 working days, and
+                for resolution, it is 15 working days.</li>
+        </ul>
+        
+    </section>
+
+      <!-- Contact Information Column -->
+
+      <div class="overlay"></div>
+
+    <div class="container">
+        <h2 class="section-title">Get in Touch</h2>
+
+        <div class="row">
+            <!-- Left Column -->
+            <div id="contact" class="col-md-6">
+                <div class="contact-info">
+                    <p><i class="bi bi-geo-alt-fill"></i> CampusCare Office, XYZ University</p>
+                    <p><i class="bi bi-phone-fill"></i> +123 456 7890</p>
+                    <p><i class="bi bi-envelope-fill"></i> support@campuscare.com</p>
+                </div>
+
+                <div class="contact-map">
+                    <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15077.844319033155!2d72.82583315!3d19.0760903!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7cf2a3356b1c1%3A0x2a797faba1669d3b!2sMumbai%2C%20Maharashtra%2C%20India!5e0!3m2!1sen!2sin!4v1675033679822!5m2!1sen!2sin" 
+                    width="100%" 
+                    height="300" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+                
+                </div>
+
+                <div class="social-icons">
+                    <a href="#" class="bi bi-facebook"></a>
+                    <a href="#" class="bi bi-twitter"></a>
+                    <a href="#" class="bi bi-linkedin"></a>
+                    <a href="#" class="bi bi-instagram"></a>
+                </div>
+            </div>
+
+            <!-- Right Column (Form) -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        We’re Here to Help
+                    </div>
+                    <div class="card-body">
+                        <form>
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" class="form-control" id="name" placeholder="Enter your name">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email address</label>
+                                <input type="email" class="form-control" id="email" placeholder="Enter your email">
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea class="form-control" id="message" rows="4" placeholder="Your message"></textarea>
+                            </div>
+
+                            <!-- Buttons Side by Side -->
+                            <div class="d-flex justify-content-between">
+                                <button type="submit" class="btn btn-primary w-48">Send Message</button>
+                                <button type="reset" class="btn btn-outline-light w-48">Clear</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 CampusCare Grievance System. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
